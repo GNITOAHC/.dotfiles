@@ -46,3 +46,9 @@ inoremap {} {}<Left>
 inoremap {<BS> <NOP>
 inoremap <expr> }  strpart(getline('.'), col('.')-1, 1) == "}" ? "\<Right>" : "}"
 inoremap {<CR> {<CR>}<C-o>O
+
+" Filetype plugins
+filetype plugin indent on
+
+" JS, TS, HTML, CSS, JSON: 2 spaces
+autocmd FileType javascript,typescript,html,css,json setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
