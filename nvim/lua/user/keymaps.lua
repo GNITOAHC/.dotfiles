@@ -21,8 +21,10 @@ vim.g.maplocalleader = " "
 --   term_mode = "t",
 --   command_mode = "c",
 
-
+------------
 -- Normal --
+------------
+
 -- Better window navigation
 keymap("n", "<C-h>", "<C-w>h", opts)
 keymap("n", "<C-j>", "<C-w>j", opts)
@@ -39,22 +41,32 @@ keymap("n", "<A-Right>", ":vertical resize +2<CR>", opts)
 keymap("n", "<S-l>", ":BufferLineCycleNext<CR>", opts)
 keymap("n", "<S-h>", ":BufferLineCyclePrev<CR>", opts)
 
--- Move text up and down 
+-- Move text up and down
 keymap("n", "-", "<Esc>:m .-2<CR>==", opts) -- Up
 keymap("n", "_", "<Esc>:m .+1<CR>==", opts) -- Down
 
--- Hopping 
+-- Hopping
 keymap("n", "mp", "<cmd>HopPattern<cr>", opts)
 keymap("n", "mv", "<cmd>HopVerticalAC<cr>", opts) -- Vertical UP
 keymap("n", "mV", "<cmd>HopVerticalBC<cr>", opts) -- Vertical DOWN
 
+-- Clearing multicursor session
+vim.keymap.set("n", "qc", function()
+	local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, { desc = "Clear multicursors" })
 
+------------
 -- Insert --
+------------
+
 -- Press jj fast to enter
 keymap("i", "jj", "<ESC>", opts)
 
-
+------------
 -- Visual --
+------------
+
 -- Stay in indent mode
 keymap("v", "<", "<gv", opts)
 keymap("v", ">", ">gv", opts)
@@ -73,22 +85,25 @@ keymap("v", "\\{", "<esc>`<i{<esc>`>la}", opts)
 keymap("v", "\\`", "<esc>`<i`<esc>`>la`", opts)
 keymap("v", "\\'", "<esc>`<i'<esc>`>la'", opts)
 keymap("v", "\\<", "<esc>`<i<<esc>`>la>", opts)
-keymap("v", "\\\"", "<esc>`<i\"<esc>`>la\"", opts)
+keymap("v", '\\"', '<esc>`<i"<esc>`>la"', opts)
 
-
+------------------
 -- Visual Block --
+------------------
+
 -- Move text up and down
 keymap("x", "J", ":move '>+1<CR>gv-gv", opts)
 keymap("x", "K", ":move '<-2<CR>gv-gv", opts)
 -- keymap("x", "<A-j>", ":move '>+1<CR>gv-gv", opts)
 -- keymap("x", "<A-k>", ":move '<-2<CR>gv-gv", opts)
 
-
+--------------
 -- Terminal --
+--------------
+
 -- Better terminal navigation
 keymap("t", "<C-h>", "<C-\\><C-N><C-w>h", term_opts)
 keymap("t", "<C-j>", "<C-\\><C-N><C-w>j", term_opts)
 keymap("t", "<C-k>", "<C-\\><C-N><C-w>k", term_opts)
 keymap("t", "<C-l>", "<C-\\><C-N><C-w>l", term_opts)
 keymap("t", "jj", "<esc>", term_opts)
-
